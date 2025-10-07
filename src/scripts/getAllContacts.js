@@ -1,3 +1,13 @@
-export const getAllContacts = async () => {};
+import { readContacts } from '../utils/readContacts.js';
 
-console.log(await getAllContacts());
+const getAllContacts = async () => {
+  try {
+    const contacts = await readContacts();
+    console.log('All contacts:');
+    console.log(contacts);
+  } catch (error) {
+    console.error('Error reading contacts:', error);
+  }
+};
+
+getAllContacts();
